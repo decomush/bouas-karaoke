@@ -58,3 +58,15 @@ main { padding: 4px 16px 24px; }
 .link { background: none; border: none; color: var(--muted); text-decoration: underline; }
 .foot { color: var(--muted); font-size: .8rem; text-align: center;
   padding: 0 16px calc(24px + env(safe-area-inset-bottom)); }
+
+.spot { padding: 12px 0 4px; }
+.spot h2 { font-size: 1.15rem; margin: 4px 0 8px; }
+.steps { margin: 0 0 12px; padding-left: 1.3em; color: var(--muted); }
+.steps li { margin: 4px 0; }
+.steps a, .summary a { color: var(--cream); }
+.upload { display: inline-block; background: #1db954; color: #0b0b0b; font-weight: 700;
+  border-radius: 999px; padding: 12px 22px; cursor: pointer; }
+.upload:focus-within { outline: 2px solid var(--cream); outline-offset: 2px; }
+.summary { font-size: 1.05rem; margin: 6px 0 10px; }
+.tabs.sub { margin: 0 0 8px; }
+.spot .hint { font-size: .85rem; margin: 8px 0 4px; }

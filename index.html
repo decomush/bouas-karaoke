@@ -31,10 +31,35 @@
       <button class="tab" data-filter="N" data-i18n="nat">Nacionais</button>
       <button class="tab" data-filter="I" data-i18n="intl">Internacionais</button>
       <button class="tab" data-filter="fav"><span data-i18n="mine">Minha lista</span> <span id="favCount" class="badge"></span></button>
+      <button class="tab" data-filter="spot" data-i18n="forYou">Para você</button>
     </nav>
   </div>
 
   <main>
+    <section id="spot" class="spot" hidden>
+      <div id="spotIntro">
+        <h2 data-i18n="spotTitle">Suas músicas do Spotify no karaokê</h2>
+        <ol class="steps">
+          <li><span data-i18n="step1">Abra o</span> <a href="https://exportify.app" target="_blank" rel="noopener">exportify.app</a> <span data-i18n="step1b">e entre com sua conta do Spotify.</span></li>
+          <li data-i18n="step2">Em "Liked Songs" (Músicas Curtidas), toque em Export. Um arquivo .csv é baixado. Pode ser de qualquer playlist também.</li>
+          <li data-i18n="step3">Volte aqui e envie o arquivo:</li>
+        </ol>
+      </div>
+      <label class="upload">
+        <input id="spotFile" type="file" accept=".csv,.json,text/csv,application/json" hidden>
+        <span data-i18n="upload">Enviar arquivo</span>
+      </label>
+      <p id="spotMsg" class="summary" hidden></p>
+      <p class="hint" data-i18n="privacy">O arquivo é lido só no seu celular. Nada é enviado para ninguém.</p>
+      <div id="spotResult" hidden>
+        <p id="spotSummary" class="summary"></p>
+        <nav class="tabs sub">
+          <button class="tab active" data-spot="liked"><span data-i18n="liked">Suas músicas</span> <span id="likedCount" class="badge"></span></button>
+          <button class="tab" data-spot="artists"><span data-i18n="moreArtists">Dos seus artistas</span> <span id="artistsCount" class="badge"></span></button>
+        </nav>
+        <button id="spotClear" class="link" type="button" data-i18n="spotClear">Apagar meus dados do Spotify</button>
+      </div>
+    </section>
     <p id="status" class="status"></p>
     <ul id="list" class="list"></ul>
     <button id="more" class="more" type="button" hidden data-i18n="more">Mostrar mais</button>
@@ -46,6 +71,7 @@
 
   <footer class="foot" data-i18n="footer">Toque na ☆ para guardar uma música na sua lista.</footer>
 
+  <script src="match.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
