@@ -60,13 +60,43 @@ main { padding: 4px 16px 24px; }
   padding: 0 16px calc(24px + env(safe-area-inset-bottom)); }
 
 .spot { padding: 12px 0 4px; }
-.spot h2 { font-size: 1.15rem; margin: 4px 0 8px; }
-.steps { margin: 0 0 12px; padding-left: 1.3em; color: var(--muted); }
-.steps li { margin: 4px 0; }
-.steps a, .summary a { color: var(--cream); }
-.upload { display: inline-block; background: #1db954; color: #0b0b0b; font-weight: 700;
-  border-radius: 999px; padding: 12px 22px; cursor: pointer; }
+.spot h2 { font-size: 1.2rem; line-height: 1.25; margin: 4px 0 6px; text-wrap: balance; }
+.lead { color: var(--muted); margin: 0 0 14px; }
+.guide { list-style: none; counter-reset: g; margin: 0 0 16px; padding: 0; display: grid; gap: 10px; }
+.guide li { counter-increment: g; display: flex; gap: 14px; align-items: center;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
+.guide figure { margin: 0; flex: none; width: 92px; position: relative; }
+.guide figure::before { content: counter(g); position: absolute; top: -6px; left: -6px; z-index: 1;
+  width: 26px; height: 26px; border-radius: 50%; background: var(--cream); color: var(--bg);
+  font-weight: 800; display: grid; place-items: center; font-size: .9rem; }
+.guide svg { width: 100%; height: auto; display: block; }
+.guide h3 { margin: 0 0 4px; font-size: 1rem; }
+.guide p { margin: 0; color: var(--muted); font-size: .93rem; }
+.guide svg .ph { fill: #f4efe8; } .guide svg .ln { fill: #d6cec4; } .guide svg .ln2 { fill: #9c948a; }
+.guide svg .g { fill: #1db954; } .guide svg .gb { fill: #e3ddd5; } .guide svg .hl { fill: #fff6c8; stroke: #f2c14e; stroke-width: 1.5; }
+.guide svg text { font-family: system-ui, sans-serif; }
+.guide svg .h { font-size: 15px; font-weight: 800; fill: #1d1818; text-anchor: middle; }
+.guide svg .bt { font-size: 10px; font-weight: 700; fill: #0b0b0b; text-anchor: middle; }
+.guide svg .st { font-size: 7px; font-weight: 700; fill: #0b0b0b; text-anchor: middle; }
+.guide svg .st.dim { fill: #8a8279; }
+.guide svg .sl { font-size: 8.5px; font-weight: 700; fill: #1d1818; }
+.guide svg .wave { fill: none; stroke: #0b0b0b; stroke-width: 2; stroke-linecap: round; }
+.guide svg .tap { fill: rgba(242,193,78,.35); stroke: #f2c14e; stroke-width: 2; }
+.guide svg .dot { fill: #f2c14e; }
+@media (prefers-reduced-motion: no-preference) {
+  .guide svg .tap { animation: pulse 1.6s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes pulse { 0% { transform: scale(.6); opacity: 1; } 100% { transform: scale(1.3); opacity: 0; } }
+}
+.go { display: inline-block; margin-top: 10px; padding: 9px 16px; border-radius: 999px;
+  background: var(--cream); color: var(--bg); font-weight: 700; text-decoration: none; }
+.actions { text-align: center; }
+.upload { display: inline-block; background: #1db954; color: #0b0b0b; font-weight: 800;
+  border-radius: 999px; padding: 14px 26px; cursor: pointer; font-size: 1.05rem; }
 .upload:focus-within { outline: 2px solid var(--cream); outline-offset: 2px; }
-.summary { font-size: 1.05rem; margin: 6px 0 10px; }
-.tabs.sub { margin: 0 0 8px; }
-.spot .hint { font-size: .85rem; margin: 8px 0 4px; }
+.msg { margin: 10px 0 0; color: var(--accent); }
+.summary { font-size: 1.1rem; font-weight: 600; margin: 6px 0 10px; }
+.tabs.sub { margin: 0 0 12px; }
+.spot .hint { font-size: .85rem; margin: 10px 0 4px; }
+.spot-tab { display: inline-flex; align-items: center; gap: 6px; }
+.sp { width: 16px; height: 16px; }
+.sp circle { fill: #1db954; } .sp path { fill: none; stroke: #0b0b0b; stroke-width: 1.8; stroke-linecap: round; }

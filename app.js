@@ -10,14 +10,18 @@
       count: n => n === 1 ? '1 música' : `${n.toLocaleString('pt-BR')} músicas`,
       none: 'Nenhuma música encontrada.', favEmpty: 'Sua lista está vazia. Toque na ☆ ao lado de uma música.',
       add: 'Adicionar à minha lista', remove: 'Tirar da minha lista', confirmClear: 'Limpar?',
-      forYou: 'Para você', spotTitle: 'Suas músicas do Spotify no karaokê',
-      step1: 'Abra o', step1b: 'e entre com sua conta do Spotify.',
-      step2: 'Em "Liked Songs" (Músicas Curtidas), toque em Export. Um arquivo .csv é baixado. Pode ser de qualquer playlist também.',
-      step3: 'Volte aqui e envie o arquivo:', upload: 'Enviar arquivo', uploadAgain: 'Enviar outro arquivo',
+      forYou: 'Spotify', spotTitle: 'Descubra quais músicas que você curte no Spotify tem no karaokê',
+      spotLead: 'Leva uns 2 minutos. Você usa um site gratuito, o Exportify, para baixar a lista das suas curtidas e depois envia aqui.',
+      g1t: 'Abra o Exportify', g1: 'Toque no botão abaixo. Ele abre em outra aba. Lá, toque em Get Started.', g1b: 'Abrir o Exportify',
+      g2t: 'Entre com o seu Spotify', g2: 'Faça login, se pedir, e toque em Agree (ou Concordo) para o Exportify ler suas playlists.',
+      g3t: 'Exporte as Liked Songs', g3: 'Na linha Liked Songs (suas curtidas), toque em Export. Não use o Export All. Se o celular perguntar, toque em Baixar.',
+      g4t: 'Volte aqui e envie', g4: 'Volte para esta aba, toque no botão verde e escolha o arquivo Liked_Songs.csv. Ele aparece entre os mais recentes.',
+      upload: 'Enviar Liked_Songs.csv', uploadAgain: 'Enviar outra playlist',
       privacy: 'O arquivo é lido só no seu celular. Nada é enviado para ninguém.',
       liked: 'Suas músicas', moreArtists: 'Dos seus artistas', spotClear: 'Apagar meus dados do Spotify',
+      showGuide: 'Ver o passo a passo', hideGuide: 'Esconder o passo a passo',
       summary: (m, n) => `${m.toLocaleString('pt-BR')} das suas ${n.toLocaleString('pt-BR')} músicas estão no karaokê.`,
-      badFile: 'Não consegui ler esse arquivo. Envie o .csv exportado do Exportify.',
+      badFile: 'Não consegui ler esse arquivo. Envie o .csv da linha Liked Songs (não o .zip do Export All).',
       reading: 'Lendo o arquivo…',
     },
     en: {
@@ -29,14 +33,18 @@
       count: n => n === 1 ? '1 song' : `${n.toLocaleString('en-US')} songs`,
       none: 'No songs found.', favEmpty: 'Your list is empty. Tap the ☆ next to a song.',
       add: 'Add to my list', remove: 'Remove from my list', confirmClear: 'Clear?',
-      forYou: 'For you', spotTitle: 'Your Spotify songs at the karaoke',
-      step1: 'Open', step1b: 'and log in with your Spotify account.',
-      step2: 'On "Liked Songs", tap Export. A .csv file is downloaded. Any playlist works too.',
-      step3: 'Come back and upload the file:', upload: 'Upload file', uploadAgain: 'Upload another file',
+      forYou: 'Spotify', spotTitle: 'Find out which of your Spotify likes are in the karaoke',
+      spotLead: 'Takes about 2 minutes. You use a free site, Exportify, to download your liked songs, then upload the file here.',
+      g1t: 'Open Exportify', g1: 'Tap the button below. It opens in a new tab. There, tap Get Started.', g1b: 'Open Exportify',
+      g2t: 'Log in with Spotify', g2: 'Log in if asked, and tap Agree so Exportify can read your playlists.',
+      g3t: 'Export your Liked Songs', g3: 'On the Liked Songs row, tap Export. Don\'t use Export All. If your phone asks, tap Download.',
+      g4t: 'Come back and upload', g4: 'Come back to this tab, tap the green button and pick Liked_Songs.csv. It shows up among the most recent files.',
+      upload: 'Upload Liked_Songs.csv', uploadAgain: 'Upload another playlist',
       privacy: 'The file is read only on your phone. Nothing is sent anywhere.',
       liked: 'Your songs', moreArtists: 'From your artists', spotClear: 'Delete my Spotify data',
+      showGuide: 'Show the steps', hideGuide: 'Hide the steps',
       summary: (m, n) => `${m.toLocaleString('en-US')} of your ${n.toLocaleString('en-US')} songs are in the karaoke.`,
-      badFile: 'Could not read that file. Upload the .csv exported from Exportify.',
+      badFile: 'Could not read that file. Upload the .csv from the Liked Songs row (not the .zip from Export All).',
       reading: 'Reading the file…',
     },
   };
@@ -57,7 +65,7 @@
   // resultado do Spotify guardado só neste celular: chaves código+categoria e artistas
   let spot = store.get('spot', null);
   let spotMode = 'liked';
-  let spotLiked = new Set(), spotMore = new Set(), spotMsg = '';
+  let spotLiked = new Set(), spotMore = new Set(), spotMsg = '', guideOpen = false;
 
   const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '')
     .toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
@@ -90,16 +98,14 @@
   function renderSpot() {
     const t = T[lang], on = filter === 'spot';
     $('spot').hidden = !on;
-    $('spotIntro').hidden = !!spot;
+    $('spotIntro').hidden = !!spot && !guideOpen;
     $('spotResult').hidden = !spot;
+    $('spotHelp').hidden = !spot;
+    $('showGuide').textContent = guideOpen ? t.hideGuide : t.showGuide;
     document.querySelector('.upload span').textContent = spot ? t.uploadAgain : t.upload;
-    if (spot) {
-      $('spotSummary').textContent = t.summary(spotLiked.size, spot.total);
-      $('likedCount').textContent = spotLiked.size || '';
-      $('artistsCount').textContent = spotMore.size || '';
-    } else {
-      $('spotSummary').textContent = '';
-    }
+    $('spotSummary').textContent = spot ? t.summary(spotLiked.size, spot.total) : '';
+    $('likedCount').textContent = spotLiked.size || '';
+    $('artistsCount').textContent = spotMore.size || '';
     $('spotMsg').hidden = !spotMsg;
     $('spotMsg').textContent = spotMsg;
     document.querySelectorAll('[data-spot]').forEach(b => b.classList.toggle('active', b.dataset.spot === spotMode));
@@ -190,10 +196,11 @@
       const r = BouaMatch.match(tracks, songs);
       spot = { total: r.total, matched: r.matched.map(x => x.code + x.cat), artists: [...r.artists] };
       store.set('spot', spot);
-      spotMsg = ''; spotMode = 'liked';
+      spotMsg = ''; spotMode = 'liked'; guideOpen = false;
       computeSpot(); renderSpot(); search();
     }).catch(() => { spotMsg = T[lang].badFile; renderSpot(); });
   });
+  $('showGuide').addEventListener('click', () => { guideOpen = !guideOpen; renderSpot(); });
   $('spotClear').addEventListener('click', () => {
     spot = null; store.set('spot', null); computeSpot(); renderSpot(); search();
   });

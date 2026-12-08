@@ -31,33 +31,52 @@
       <button class="tab" data-filter="N" data-i18n="nat">Nacionais</button>
       <button class="tab" data-filter="I" data-i18n="intl">Internacionais</button>
       <button class="tab" data-filter="fav"><span data-i18n="mine">Minha lista</span> <span id="favCount" class="badge"></span></button>
-      <button class="tab" data-filter="spot" data-i18n="forYou">Para você</button>
+      <button class="tab spot-tab" data-filter="spot"><svg class="sp" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M6.5 9.2q6-2 11 1M7.2 12.6q5-1.5 9.3.8M7.8 15.8q4-1 7.6.7"/></svg><span data-i18n="forYou">Spotify</span></button>
     </nav>
   </div>
 
   <main>
     <section id="spot" class="spot" hidden>
       <div id="spotIntro">
-        <h2 data-i18n="spotTitle">Suas músicas do Spotify no karaokê</h2>
-        <ol class="steps">
-          <li><span data-i18n="step1">Abra o</span> <a href="https://exportify.app" target="_blank" rel="noopener">exportify.app</a> <span data-i18n="step1b">e entre com sua conta do Spotify.</span></li>
-          <li data-i18n="step2">Em "Liked Songs" (Músicas Curtidas), toque em Export. Um arquivo .csv é baixado. Pode ser de qualquer playlist também.</li>
-          <li data-i18n="step3">Volte aqui e envie o arquivo:</li>
+        <h2 data-i18n="spotTitle">Descubra quais músicas que você curte no Spotify tem no karaokê</h2>
+        <p class="lead" data-i18n="spotLead">Leva uns 2 minutos. Você usa um site gratuito, o Exportify, para baixar a lista das suas curtidas e depois envia aqui.</p>
+        <ol class="guide">
+          <li><figure><svg viewBox="0 0 120 200" aria-hidden="true"><rect x="4" y="4" width="112" height="192" rx="16" class="ph"/><rect x="44" y="12" width="32" height="5" rx="2.5" class="ln"/>
+<text x="60" y="58" class="h">Exportify</text><rect x="26" y="70" width="68" height="5" rx="2.5" class="ln"/><rect x="34" y="80" width="52" height="5" rx="2.5" class="ln"/>
+<rect x="22" y="104" width="76" height="24" rx="12" class="g"/><text x="60" y="120" class="bt">Get Started</text><circle cx="94" cy="132" r="10" class="tap"/><circle cx="94" cy="132" r="4" class="dot"/></svg></figure><div><h3 data-i18n="g1t">Abra o Exportify</h3>
+            <p data-i18n="g1">Toque no botão abaixo. Ele abre em outra aba. Lá, toque em Get Started.</p>
+            <a class="go" href="https://exportify.net" target="_blank" rel="noopener"><span data-i18n="g1b">Abrir o Exportify</span> ↗</a></div></li>
+          <li><figure><svg viewBox="0 0 120 200" aria-hidden="true"><rect x="4" y="4" width="112" height="192" rx="16" class="ph"/><rect x="44" y="12" width="32" height="5" rx="2.5" class="ln"/>
+<circle cx="60" cy="50" r="13" class="g"/><path d="M53 47q7-3 14 1M54 52q6-2 12 1M55 56q5-1.5 10 1" class="wave"/>
+<rect x="24" y="74" width="72" height="5" rx="2.5" class="ln"/><rect x="30" y="84" width="60" height="5" rx="2.5" class="ln"/><rect x="30" y="94" width="60" height="5" rx="2.5" class="ln"/>
+<rect x="22" y="146" width="76" height="24" rx="12" class="g"/><text x="60" y="162" class="bt">Agree</text><circle cx="94" cy="174" r="10" class="tap"/><circle cx="94" cy="174" r="4" class="dot"/></svg></figure><div><h3 data-i18n="g2t">Entre com o seu Spotify</h3>
+            <p data-i18n="g2">Faça login, se pedir, e toque em Agree (ou Concordo) para o Exportify ler suas playlists.</p></div></li>
+          <li><figure><svg viewBox="0 0 120 200" aria-hidden="true"><rect x="4" y="4" width="112" height="192" rx="16" class="ph"/><rect x="44" y="12" width="32" height="5" rx="2.5" class="ln"/>
+<rect x="62" y="30" width="44" height="14" rx="4" class="gb"/><text x="84" y="40" class="st dim">Export All</text>
+<rect x="10" y="62" width="100" height="26" rx="6" class="hl"/><text x="14" y="79" class="sl">Liked Songs</text>
+<rect x="70" y="68" width="36" height="14" rx="4" class="g"/><text x="88" y="78" class="st">Export</text><circle cx="106" cy="88" r="10" class="tap"/><circle cx="106" cy="88" r="4" class="dot"/><rect x="14" y="104" width="50" height="5" rx="2.5" class="ln"/><rect x="74" y="99" width="32" height="14" rx="4" class="gb"/><text x="90" y="108.5" class="st dim">Export</text><rect x="14" y="128" width="50" height="5" rx="2.5" class="ln"/><rect x="74" y="123" width="32" height="14" rx="4" class="gb"/><text x="90" y="132.5" class="st dim">Export</text><rect x="14" y="152" width="50" height="5" rx="2.5" class="ln"/><rect x="74" y="147" width="32" height="14" rx="4" class="gb"/><text x="90" y="156.5" class="st dim">Export</text></svg></figure><div><h3 data-i18n="g3t">Exporte as Liked Songs</h3>
+            <p data-i18n="g3">Na linha Liked Songs (suas curtidas), toque em Export. Não use o Export All. Se o celular perguntar, toque em Baixar.</p></div></li>
+          <li><figure><svg viewBox="0 0 120 200" aria-hidden="true"><rect x="4" y="4" width="112" height="192" rx="16" class="ph"/><rect x="44" y="12" width="32" height="5" rx="2.5" class="ln"/>
+<rect x="10" y="40" width="40" height="6" rx="3" class="ln2"/>
+<rect x="8" y="64" width="104" height="26" rx="6" class="hl"/><rect x="14" y="69" width="12" height="15" rx="2" class="g"/><text x="32" y="80.5" class="sl">Liked_Songs.csv</text><circle cx="104" cy="90" r="10" class="tap"/><circle cx="104" cy="90" r="4" class="dot"/><rect x="14" y="100" width="12" height="15" rx="2" class="gb"/><rect x="32" y="105" width="58" height="5" rx="2.5" class="ln"/><rect x="14" y="124" width="12" height="15" rx="2" class="gb"/><rect x="32" y="129" width="58" height="5" rx="2.5" class="ln"/><rect x="14" y="148" width="12" height="15" rx="2" class="gb"/><rect x="32" y="153" width="58" height="5" rx="2.5" class="ln"/></svg></figure><div><h3 data-i18n="g4t">Volte aqui e envie</h3>
+            <p data-i18n="g4">Volte para esta aba, toque no botão verde e escolha o arquivo Liked_Songs.csv. Ele aparece entre os mais recentes.</p></div></li>
         </ol>
       </div>
-      <label class="upload">
-        <input id="spotFile" type="file" accept=".csv,.json,text/csv,application/json" hidden>
-        <span data-i18n="upload">Enviar arquivo</span>
-      </label>
-      <p id="spotMsg" class="summary" hidden></p>
-      <p class="hint" data-i18n="privacy">O arquivo é lido só no seu celular. Nada é enviado para ninguém.</p>
       <div id="spotResult" hidden>
         <p id="spotSummary" class="summary"></p>
         <nav class="tabs sub">
           <button class="tab active" data-spot="liked"><span data-i18n="liked">Suas músicas</span> <span id="likedCount" class="badge"></span></button>
           <button class="tab" data-spot="artists"><span data-i18n="moreArtists">Dos seus artistas</span> <span id="artistsCount" class="badge"></span></button>
         </nav>
-        <button id="spotClear" class="link" type="button" data-i18n="spotClear">Apagar meus dados do Spotify</button>
+      </div>
+      <div class="actions">
+        <label class="upload">
+          <input id="spotFile" type="file" accept=".csv,.json,text/csv,text/comma-separated-values,application/json" hidden>
+          <span data-i18n="upload">Enviar Liked_Songs.csv</span>
+        </label>
+        <p id="spotMsg" class="msg" role="status" hidden></p>
+        <p class="hint" data-i18n="privacy">O arquivo é lido só no seu celular. Nada é enviado para ninguém.</p>
+        <p class="hint" id="spotHelp" hidden><button id="showGuide" class="link" type="button" data-i18n="showGuide">Ver o passo a passo de novo</button> · <button id="spotClear" class="link" type="button" data-i18n="spotClear">Apagar meus dados do Spotify</button></p>
       </div>
     </section>
     <p id="status" class="status"></p>
