@@ -1,0 +1,39 @@
+name: Atualizar lista de músicas
+
+# Baixa os PDFs do catálogo no Google Drive todo dia e atualiza data/songs.json se algo mudou.
+on:
+  schedule:
+    - cron: '0 9 * * *'   # 6h da manhã em Brasília
+  workflow_dispatch:       # botão "Run workflow" para atualizar na hora
+
+permissions:
+  contents: write
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar pdftotext
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+      - name: Baixar PDFs do Drive
+        run: |
+          set -euo pipefail
+          source scripts/fontes.env
+          for pair in "NACIONAL $NACIONAL_ID" "INTERNACIONAL $INTERNACIONAL_ID"; do
+            set -- $pair
+            curl -fsSL -o "/tmp/$1.pdf" "https://drive.google.com/uc?export=download&id=$2"
+            head -c 5 "/tmp/$1.pdf" | grep -q '%PDF' || { echo "$1 não é um PDF (o link pode ter deixado de ser público)"; exit 1; }
+          done
+      - name: Gerar dados
+        run: python3 scripts/parse_pdfs.py /tmp/NACIONAL.pdf /tmp/INTERNACIONAL.pdf data/songs.json
+      - name: Publicar se mudou
+        run: |
+          if git diff --quiet -I '"updated"' -- data/songs.json; then
+            echo "Nenhuma mudança na lista."; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/songs.json
+          git commit -m "Atualiza lista de músicas"
+          git push

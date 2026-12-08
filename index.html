@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#262020">
+  <title>The Boua Karaokê</title>
+  <meta name="claude:search" content="Lista de músicas de karaokê para celular, com busca por música, artista ou código. O cliente filtra nacionais e internacionais e guarda favoritas numa lista. Visual escuro com logo redondo creme.">
+  <link rel="icon" href="img/logo-192.png">
+  <link rel="apple-touch-icon" href="img/logo-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <img class="logo" src="img/logo-192.png" alt="The Boua" width="56" height="56">
+    <div class="brand">
+      <h1>The Boua</h1>
+      <p data-i18n="subtitle">Karaokê</p>
+    </div>
+    <button id="lang" class="lang" type="button" aria-label="Language">EN</button>
+  </header>
+
+  <div class="controls">
+    <label class="search">
+      <span class="sr" data-i18n="searchLabel">Buscar</span>
+      <input id="q" type="search" autocomplete="off" autocorrect="off" spellcheck="false"
+             data-i18n-ph="searchPh" placeholder="Música, artista ou código">
+    </label>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-filter="all" data-i18n="all">Todas</button>
+      <button class="tab" data-filter="N" data-i18n="nat">Nacionais</button>
+      <button class="tab" data-filter="I" data-i18n="intl">Internacionais</button>
+      <button class="tab" data-filter="fav"><span data-i18n="mine">Minha lista</span> <span id="favCount" class="badge"></span></button>
+    </nav>
+  </div>
+
+  <main>
+    <p id="status" class="status"></p>
+    <ul id="list" class="list"></ul>
+    <button id="more" class="more" type="button" hidden data-i18n="more">Mostrar mais</button>
+    <div id="favTools" class="favtools" hidden>
+      <p class="hint" data-i18n="favHint">Anote os códigos no papel e entregue ao DJ.</p>
+      <button id="clearFav" class="link" type="button" data-i18n="clear">Limpar minha lista</button>
+    </div>
+  </main>
+
+  <footer class="foot" data-i18n="footer">Toque na ☆ para guardar uma música na sua lista.</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
