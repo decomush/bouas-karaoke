@@ -92,6 +92,9 @@ main { padding: 4px 16px 24px; }
 .actions { text-align: center; }
 .upload { display: inline-block; background: #1db954; color: #0b0b0b; font-weight: 800;
   border-radius: 999px; padding: 14px 26px; cursor: pointer; font-size: 1.05rem; }
+.guide .upload { margin-top: 10px; padding: 12px 18px; font-size: 1rem; }
+.upload.small { background: none; color: var(--cream); border: 1.5px solid #1db954; padding: 9px 16px;
+  font-size: .92rem; font-weight: 700; margin: 0 0 14px; }
 .upload:focus-within { outline: 2px solid var(--cream); outline-offset: 2px; }
 .msg { margin: 10px 0 0; color: var(--accent); }
 .summary { font-size: 1.1rem; font-weight: 600; margin: 6px 0 10px; }

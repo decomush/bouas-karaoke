@@ -16,7 +16,7 @@
       g2t: 'Entre com o seu Spotify', g2: 'Faça login, se pedir, e toque em Agree (ou Concordo) para o Exportify ler suas playlists.',
       g3t: 'Exporte as Liked Songs', g3: 'Na linha Liked Songs (suas curtidas), toque em Export. Não use o Export All. Se o celular perguntar, toque em Baixar.',
       g4t: 'Volte aqui e envie', g4: 'Volte para esta aba, toque no botão verde e escolha o arquivo Liked_Songs.csv. Ele aparece entre os mais recentes.',
-      upload: 'Enviar Liked_Songs.csv', uploadAgain: 'Enviar outra playlist',
+      upload: 'Enviar Liked_Songs.csv', haveFile: 'Já tenho o arquivo: enviar agora', uploadAgain: 'Enviar outra playlist',
       privacy: 'O arquivo é lido só no seu celular. Nada é enviado para ninguém.',
       liked: 'Suas músicas', moreArtists: 'Dos seus artistas', spotClear: 'Apagar meus dados do Spotify',
       showGuide: 'Ver o passo a passo', hideGuide: 'Esconder o passo a passo',
@@ -39,7 +39,7 @@
       g2t: 'Log in with Spotify', g2: 'Log in if asked, and tap Agree so Exportify can read your playlists.',
       g3t: 'Export your Liked Songs', g3: 'On the Liked Songs row, tap Export. Don\'t use Export All. If your phone asks, tap Download.',
       g4t: 'Come back and upload', g4: 'Come back to this tab, tap the green button and pick Liked_Songs.csv. It shows up among the most recent files.',
-      upload: 'Upload Liked_Songs.csv', uploadAgain: 'Upload another playlist',
+      upload: 'Upload Liked_Songs.csv', haveFile: 'Already have the file? Upload now', uploadAgain: 'Upload another playlist',
       privacy: 'The file is read only on your phone. Nothing is sent anywhere.',
       liked: 'Your songs', moreArtists: 'From your artists', spotClear: 'Delete my Spotify data',
       showGuide: 'Show the steps', hideGuide: 'Hide the steps',
@@ -102,7 +102,7 @@
     $('spotResult').hidden = !spot;
     $('spotHelp').hidden = !spot;
     $('showGuide').textContent = guideOpen ? t.hideGuide : t.showGuide;
-    document.querySelector('.upload span').textContent = spot ? t.uploadAgain : t.upload;
+    $('uploadAgain').hidden = !spot;
     $('spotSummary').textContent = spot ? t.summary(spotLiked.size, spot.total) : '';
     $('likedCount').textContent = spotLiked.size || '';
     $('artistsCount').textContent = spotMore.size || '';
